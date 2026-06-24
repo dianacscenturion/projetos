@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACA Arquitetura — Projeto DICE</title>
+<meta name="description" content="Página de portfólio do projeto MACA Arquitetura, adaptada para a estrutura visual DICE no layout Velocity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1D3A52;
+  --azul-profundo:#10283D;
+  --ciano:#4E808E;
+  --terracota:#C8622A;
+  --areia:#CA8A52;
+  --creme:#F5EFE0;
+  --branco:#FFFFFF;
+  --grafite:#1E1E1E;
+  --maca-verde:#09281F;
+  --maca-perola:#D3C0A5;
+  --muted:rgba(29,58,82,.68);
+  --line:rgba(29,58,82,.12);
+  --shadow:0 16px 40px rgba(29,58,82,.12);
+  --shadow-strong:0 28px 80px rgba(16,40,61,.22);
+  --max:1200px;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Fira Sans',system-ui,sans-serif;background:var(--creme);color:var(--azul);overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;}
+.container{width:min(var(--max),calc(100% - 4rem));margin:0 auto;}
+.section{padding:104px 0;position:relative;}
+.section-dark{background:var(--azul-profundo);color:var(--creme);}
+.section-soft{background:linear-gradient(180deg,var(--creme),#F8F1E4);}
+.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ciano);font-weight:700;margin-bottom:14px;}
+.section-dark .kicker{color:var(--ciano);}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;}
+h1{font-size:clamp(46px,7.5vw,92px);line-height:.92;color:var(--creme);}
+h1 span{display:block;color:var(--terracota);}
+h2{font-size:clamp(34px,5vw,64px);line-height:.98;}
+h2 em{font-style:normal;color:var(--terracota);}
+h3{font-size:22px;line-height:1.15;}
+p{font-size:15px;line-height:1.75;color:var(--muted);font-weight:300;}
+.section-dark p{color:rgba(245,239,224,.74);}
+.nav{position:fixed;z-index:100;top:0;left:0;right:0;transition:.25s ease;padding:22px 0;color:var(--creme);}
+.nav.scrolled{background:rgba(16,40,61,.92);backdrop-filter:blur(14px);padding:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.12);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{font-size:20px;letter-spacing:.42em;font-weight:500;line-height:1;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,239,224,.78);transition:.25s ease;}
+.nav-links a:hover{color:var(--terracota);}
+.menu-btn{display:none;background:transparent;border:0;color:var(--creme);font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
+.hero{min-height:100vh;background:radial-gradient(circle at 78% 18%,rgba(200,98,42,.20),transparent 28%),linear-gradient(160deg,var(--azul-profundo),var(--azul) 58%,#0C1F30);display:flex;align-items:center;padding:132px 0 78px;color:var(--creme);position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;right:-12vw;bottom:-22vw;width:58vw;height:58vw;border:1px solid rgba(245,239,224,.08);border-radius:50%;}
+.hero::after{content:"";position:absolute;left:-18vw;top:-20vw;width:52vw;height:52vw;border:1px solid rgba(200,98,42,.10);border-radius:50%;}
+.hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:center;position:relative;z-index:2;}
+.hero-copy{max-width:610px;}
+.hero-lead{margin-top:24px;font-size:17px;line-height:1.78;color:rgba(245,239,224,.76);}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(245,239,224,.20);border-radius:999px;padding:8px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,224,.72);}
+.hero-media{border:0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-strong);background:rgba(255,255,255,.06);padding:14px;transform:rotate(-1.2deg);cursor:zoom-in;}
+.hero-media img{border-radius:20px;width:100%;aspect-ratio:3/2;object-fit:cover;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.85rem 2rem;border-radius:4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;transition:.25s ease;}
+.btn-primary{background:var(--terracota);color:var(--branco);border:2px solid var(--terracota);}
+.btn-primary:hover{background:transparent;color:var(--terracota);}
+.btn-outline{background:transparent;color:var(--creme);border:2px solid rgba(245,239,224,.55);}
+.btn-outline:hover{background:var(--creme);color:var(--azul);border-color:var(--creme);}
+.overview-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start;}
+.info-card{background:var(--branco);border-radius:var(--radius);padding:28px;border:1px solid var(--line);box-shadow:var(--shadow);}
+.info-list{display:grid;gap:18px;margin-top:22px;}
+.info-item{display:flex;justify-content:space-between;gap:18px;padding-bottom:15px;border-bottom:1px solid var(--line);}
+.info-item:last-child{border-bottom:0;padding-bottom:0;}
+.info-item span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ciano);font-weight:700;}
+.info-item strong{font-size:13px;font-weight:500;text-align:right;color:var(--azul);}
+.text-panel{display:grid;gap:20px;}
+.large-copy{font-size:clamp(22px,3vw,36px);line-height:1.22;letter-spacing:-.04em;color:var(--azul);font-weight:300;}
+.large-copy strong{color:var(--terracota);font-weight:400;}
+.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:42px;}
+.card{background:var(--branco);border-radius:var(--radius);padding:24px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,58,82,.08);transition:transform .25s ease, box-shadow .25s ease;}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(29,58,82,.12);}
+.card-number{font-size:11px;letter-spacing:.18em;color:var(--terracota);font-weight:700;margin-bottom:18px;}
+.card h3{font-size:19px;margin-bottom:10px;color:var(--azul);}
+.card p{font-size:13px;line-height:1.65;}
+.direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+.image-panel{position:relative;border:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-strong);background:rgba(255,255,255,.05);cursor:zoom-in;}
+.image-panel img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.image-panel.wide img{aspect-ratio:16/9;}
+.image-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 54%,rgba(16,40,61,.58));pointer-events:none;}
+.visual-list{display:grid;gap:18px;margin-top:34px;}
+.visual-item{display:grid;grid-template-columns:86px 1fr;gap:18px;padding:18px 0;border-top:1px solid rgba(245,239,224,.14);}
+.visual-item span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota);font-weight:700;}
+.visual-item p{font-size:14px;line-height:1.65;}
+.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:42px;}
+.system-card{background:var(--branco);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,58,82,.08);transition:.25s ease;}
+.system-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.system-head{height:9px;background:linear-gradient(90deg,var(--ciano),var(--terracota));}
+.system-swatch{height:128px;}
+.system-card-content{padding:26px;}
+.system-card h3{font-size:21px;margin-bottom:10px;}
+.system-card p{font-size:13px;}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:38px;}
+.gallery-head p{max-width:560px;}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+.gallery.mockups-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.gallery-head .one-line{white-space:nowrap;}
+.project-card{background:var(--branco);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(245,239,224,.10);box-shadow:0 16px 40px rgba(0,0,0,.16);transition:transform .25s ease, box-shadow .25s ease;cursor:pointer;color:var(--azul);}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,.22);}
+.project-card figure{position:relative;overflow:hidden;background:var(--azul);}
+.project-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease;}
+.project-card.wide img{aspect-ratio:16/9;}
+.project-card:hover img{transform:scale(1.035);}
+.expand{position:absolute;top:14px;right:14px;background:rgba(16,40,61,.74);backdrop-filter:blur(8px);color:var(--creme);border-radius:999px;padding:8px 10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(-4px);transition:.2s ease;}
+.project-card:hover .expand{opacity:1;transform:translateY(0);}
+.project-card-content{padding:20px 20px 22px;min-height:138px;}
+.project-card-content span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700;}
+.project-card-content h3{font-size:19px;margin:8px 0;color:var(--azul);}
+.project-card-content p{font-size:13px;line-height:1.58;color:var(--azul-profundo);}
+.section-dark .project-card-content p{color:var(--azul-profundo);}
+.section-dark .project-card-content h3{color:var(--azul-profundo);}
+.footer{background:var(--azul-profundo);color:var(--creme);padding:42px 0;}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-brand{font-size:18px;letter-spacing:.38em;}
+.footer p{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,224,.42);}
+.lightbox{position:fixed;inset:0;background:rgba(7,18,28,.88);backdrop-filter:blur(14px);z-index:1000;display:none;align-items:center;justify-content:center;padding:clamp(18px,4vw,56px);}
+.lightbox.open{display:flex;}
+.lightbox-box{width:min(1180px,100%);max-height:92vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:22px;align-items:end;}
+.lightbox-img{width:100%;max-height:92vh;object-fit:contain;border-radius:24px;background:rgba(255,255,255,.08);box-shadow:0 28px 80px rgba(0,0,0,.35);}
+.lightbox-caption{background:var(--creme);border-radius:22px;padding:24px;color:var(--azul);box-shadow:0 20px 55px rgba(0,0,0,.22);}
+.lightbox-caption h3{font-size:18px;margin-bottom:10px;}
+.lightbox-caption p{font-size:13px;line-height:1.65;}
+.lightbox-close{position:fixed;top:22px;right:24px;width:44px;height:44px;border-radius:999px;border:1px solid rgba(245,239,224,.24);background:rgba(245,239,224,.08);color:var(--creme);font-size:28px;cursor:pointer;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:980px){.hero-grid,.overview-grid,.direction-grid{grid-template-columns:1fr;}.cards-grid{grid-template-columns:repeat(2,1fr)}.system-grid,.gallery{grid-template-columns:repeat(2,1fr)}.gallery.mockups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-media{transform:none}.section{padding:82px 0}.gallery-head{display:block}.gallery-head p{margin-top:16px}.visual-item{grid-template-columns:1fr;gap:8px}.lightbox-box{grid-template-columns:1fr;}.lightbox-img{max-height:70vh;}}
+@media(max-width:768px){.container{width:min(100% - 2rem,var(--max));}.nav-links{position:absolute;top:62px;right:1rem;left:1rem;display:none;flex-direction:column;align-items:flex-start;background:rgba(16,40,61,.96);border:1px solid rgba(245,239,224,.12);border-radius:18px;padding:18px;}.nav-links.open{display:flex}.menu-btn{display:block}.hero{padding-top:116px}.cards-grid,.system-grid,.gallery{grid-template-columns:1fr}.gallery.mockups-grid{grid-template-columns:1fr}.footer-inner{flex-direction:column;text-align:center}.btn{width:100%;}.project-card-content{min-height:auto;}h1{font-size:clamp(42px,14vw,68px)}.gallery-head .one-line{white-space:normal;}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top">DICE</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#proposta">Proposta</a></li>
+      <li><a href="#direcao">Direção Visual</a></li>
+      <li><a href="#sistema">Sistema Visual</a></li>
+      <li><a href="#aplicacoes">Aplicações</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="kicker">Arquitetura · Identidade Visual</p>
+      <h1>MACA <span>Arquitetura</span></h1>
+      <p class="hero-lead">Projeto de identidade visual para uma marca de arquitetura construída a partir da ideia de pérola rara, geometria e sofisticação arquitetônica.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#aplicacoes">Ver aplicações</a>
+        <a class="btn btn-outline" href="#projeto">Entender projeto</a>
+      </div>
+      <div class="meta-row">
+        <span class="pill">Branding</span>
+        <span class="pill">Identidade visual</span>
+        <span class="pill">Arquitetura</span>
+        <span class="pill">Institucional</span>
+      </div>
+    </div>
+    <button class="hero-media reveal" data-lightbox="assets/img/fachada.jpg" data-title="Fachada MACA Arquitetura" data-desc="Aplicação da identidade visual em fachada, com presença arquitetônica e acabamento institucional.">
+      <img src="assets/img/fachada.jpg" alt="Fachada MACA Arquitetura">
+    </button>
+  </div>
+</header>
+<main>
+  <section class="section section-soft" id="projeto">
+    <div class="container overview-grid">
+      <aside class="info-card reveal">
+        <p class="kicker">Projeto</p>
+        <h3>Resumo executivo</h3>
+        <div class="info-list">
+          <div class="info-item"><span>Marca</span><strong>MACA Arquitetura</strong></div>
+          <div class="info-item"><span>Segmento</span><strong>Arquitetura e interiores</strong></div>
+          <div class="info-item"><span>Atuação</span><strong>Branding e identidade visual</strong></div>
+          <div class="info-item"><span>Conceito</span><strong>Pérola rara + geometria</strong></div>
+          <div class="info-item"><span>Entregas</span><strong>Logo, sistema visual e aplicações</strong></div>
+        </div>
+      </aside>
+      <div class="text-panel reveal">
+        <p class="kicker">Visão geral</p>
+        <p class="large-copy">MACA traduz arquitetura, delicadeza simbólica e proporção em uma identidade com <strong>presença sofisticada, minimalista e memorável</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proposta">
+    <div class="container">
+      <p class="kicker reveal">Proposta</p>
+      <h2 class="reveal">Símbolo, proporção e <em>sofisticação visual</em>.</h2>
+      <div class="cards-grid">
+        <article class="card reveal"><div class="card-number">01</div><h3>Significado pessoal</h3><p>A identidade parte da ideia de pérola rara, conectando o nome Margarete a um símbolo de valor, delicadeza e singularidade.</p></article>
+        <article class="card reveal"><div class="card-number">02</div><h3>Estrutura geométrica</h3><p>O M é construído como base arquitetônica, criando um símbolo limpo, técnico e de leitura institucional.</p></article>
+        <article class="card reveal"><div class="card-number">03</div><h3>Acabamento premium</h3><p>Verde profundo, tons perolados e fundos claros reforçam uma linguagem sofisticada e atemporal.</p></article>
+        <article class="card reveal"><div class="card-number">04</div><h3>Sistema versátil</h3><p>A marca se desdobra em papelaria, sinalização, fachada, materiais editoriais e aplicações digitais.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="direcao">
+    <div class="container direction-grid">
+      <button class="image-panel reveal" data-lightbox="assets/img/ideacao.png" data-title="Ideação do símbolo" data-desc="Prancha de desenvolvimento da logo MACA, explorando pérola, geometria e construção do monograma.">
+        <img src="assets/img/ideacao.png" alt="Prancha de desenvolvimento da logo MACA Arquitetura">
+      </button>
+      <div class="reveal">
+        <p class="kicker">Direção Visual</p>
+        <h2>Arquitetura com leitura de joia.</h2>
+        <div class="visual-list">
+          <div class="visual-item"><span>Símbolo</span><p>O pendente de pérola se une à estrutura do M para criar uma marca delicada, precisa e reconhecível.</p></div>
+          <div class="visual-item"><span>Forma</span><p>Linhas geométricas e proporções limpas aproximam a identidade da linguagem arquitetônica.</p></div>
+          <div class="visual-item"><span>Matéria</span><p>Texturas claras, brilho suave e contrastes profundos comunicam acabamento premium sem excesso.</p></div>
+          <div class="visual-item"><span>Ritmo</span><p>A apresentação usa respiro, cards modulares, hover e lightbox para valorizar cada aplicação do sistema.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="sistema">
+    <div class="container">
+      <p class="kicker reveal">Sistema Visual</p>
+      <h2 class="reveal">Uma linguagem modular para <em>marca e experiência</em>.</h2>
+      <div class="system-grid">
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-swatch" style="background:#09281F"></div><div class="system-card-content"><h3>Verde profundo</h3><p>Base principal da identidade, transmitindo estabilidade, sofisticação e presença institucional.</p></div></article>
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-swatch" style="background:#D3C0A5"></div><div class="system-card-content"><h3>Pérola / dourado suave</h3><p>Elemento de valor, delicadeza e acabamento premium nas aplicações da marca.</p></div></article>
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-swatch" style="background:#F5F2ED"></div><div class="system-card-content"><h3>Creme arquitetônico</h3><p>Fundo de respiro para materiais impressos, editoriais e apresentações institucionais.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="aplicacoes">
+    <div class="container">
+      <div class="gallery-head reveal">
+        <div><p class="kicker">Aplicações</p><h2 class="one-line">Desdobramentos da marca.</h2></div>
+      </div>
+      <div class="gallery mockups-grid">
+        <article class="project-card reveal" data-lightbox="assets/img/embalagem.jpg" data-title="Embalagem" data-desc="Aplicação em sacola institucional, explorando contraste entre verde profundo, pérola e acabamento premium."><figure><img src="assets/img/embalagem.jpg" alt="Sacola MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 01</span><h3>Embalagem</h3><p>Material institucional para reforçar a experiência de marca em pontos de contato físicos.</p></div></article>
+        <article class="project-card reveal wide" data-lightbox="assets/img/papelaria.jpg" data-title="Papelaria" data-desc="Sistema de papelaria com cartão, envelope, carta e materiais editoriais da marca."><figure><img src="assets/img/papelaria.jpg" alt="Papelaria MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 02</span><h3>Papelaria</h3><p>Conjunto institucional com assinatura visual consistente e acabamento sofisticado.</p></div></article>
+        <article class="project-card reveal" data-lightbox="assets/img/direcao-editorial.jpg" data-title="Direção editorial" data-desc="Composição editorial da marca aplicada a materiais impressos e objetos de apoio."><figure><img src="assets/img/direcao-editorial.jpg" alt="Mesa editorial MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 03</span><h3>Direção editorial</h3><p>Ambientação que conecta arquitetura, textura, papel e presença visual da marca.</p></div></article>
+        <article class="project-card reveal" data-lightbox="assets/img/ambiente.jpg" data-title="Ambiente" data-desc="Aplicação da marca em ambiente interno, com leitura limpa e institucional."><figure><img src="assets/img/ambiente.jpg" alt="Recepção MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 04</span><h3>Ambiente</h3><p>Sinalização de interior pensada para uma experiência de marca discreta e premium.</p></div></article>
+        <article class="project-card reveal wide" data-lightbox="assets/img/brand-book.jpg" data-title="Brand book" data-desc="Capa e materiais de apresentação da identidade visual MACA Arquitetura."><figure><img src="assets/img/brand-book.jpg" alt="Brand book MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 05</span><h3>Brand book</h3><p>Peça editorial para organizar diretrizes, apresentação e consistência visual do projeto.</p></div></article>
+        <article class="project-card reveal" data-lightbox="assets/img/painel-interno.jpg" data-title="Painel interno" data-desc="Aplicação em painel interno, conectando marca, arquitetura e ambiente corporativo."><figure><img src="assets/img/painel-interno.jpg" alt="Painel interno MACA Arquitetura"><span class="expand">Ampliar</span></figure><div class="project-card-content"><span>Aplicação 06</span><h3>Painel interno</h3><p>Aplicação corporativa para reforçar presença visual em espaços arquitetônicos.</p></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">DICE</div>
+    <p>Brand & Visual Design · Diana Centurion</p>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">×</button>
+  <div class="lightbox-box">
+    <img class="lightbox-img" id="lightboxImg" alt="Imagem ampliada">
+    <div class="lightbox-caption"><h3 id="lightboxTitle"></h3><p id="lightboxDesc"></p></div>
+  </div>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>32));
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}})},{threshold:.12});
+reveals.forEach(el=>observer.observe(el));
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lightboxImg');
+const lbTitle=document.getElementById('lightboxTitle');
+const lbDesc=document.getElementById('lightboxDesc');
+const lbClose=document.getElementById('lightboxClose');
+function openLightbox(el){lbImg.src=el.dataset.lightbox;lbTitle.textContent=el.dataset.title||'';lbDesc.textContent=el.dataset.desc||'';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeLightbox(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';document.body.style.overflow='';}
+document.querySelectorAll('[data-lightbox]').forEach(el=>{el.addEventListener('click',()=>openLightbox(el));el.setAttribute('tabindex','0');el.addEventListener('keydown',e=>{if(e.key==='Enter')openLightbox(el);});});
+lbClose.addEventListener('click',closeLightbox);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+</script>
+</body>
+</html>

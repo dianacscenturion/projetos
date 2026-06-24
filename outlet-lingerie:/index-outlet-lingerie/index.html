@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outlet Lingerie | Comunicação Visual — DICE Portfolio</title>
+  <meta name="description" content="Projeto de comunicação visual, campanhas sazonais e peças promocionais para Outlet Lingerie apresentado no portfólio DICE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul:#1D3A52;
+      --ciano:#4E808E;
+      --terracota:#C8622A;
+      --areia:#CA8A52;
+      --creme:#F5EFE0;
+      --branco:#FFFFFF;
+      --ink:#233140;
+      --muted:#69727a;
+      --line:rgba(29,58,82,.13);
+      --soft:rgba(78,128,142,.10);
+      --shadow:0 16px 40px rgba(29,58,82,.12);
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--creme);color:var(--azul);font-family:'Fira Sans',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 4rem));margin:0 auto}
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--terracota);z-index:100}
+    .nav{position:sticky;top:0;z-index:60;background:rgba(245,239,224,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--azul)}
+    .brand span{color:var(--terracota)}
+    .nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(29,58,82,.68);transition:.25s ease}
+    .nav-links a:hover{color:var(--terracota)}
+
+    .hero{padding:82px 0 72px;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 12%,rgba(78,128,142,.18),transparent 34%),radial-gradient(circle at 92% 7%,rgba(200,98,42,.14),transparent 32%);pointer-events:none}
+    .hero-grid{position:relative;display:grid;grid-template-columns:.86fr 1.14fr;gap:56px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ciano);font-weight:700}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terracota)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(52px,7.4vw,104px);line-height:.92;letter-spacing:-.075em;margin-bottom:22px;font-weight:900;color:var(--azul)}
+    h1 em{font-style:normal;color:var(--terracota)}
+    .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:600px;margin-bottom:30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 2rem;border-radius:4px;border:2px solid var(--terracota);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:.25s ease}
+    .btn-primary{background:var(--terracota);color:var(--branco)}
+    .btn-primary:hover{background:transparent;color:var(--terracota)}
+    .btn-outline{background:transparent;color:var(--azul);border-color:var(--azul)}
+    .btn-outline:hover{background:var(--azul);color:var(--creme)}
+    .hero-collage{position:relative;min-height:600px}
+    .hero-card{position:absolute;border-radius:24px;overflow:hidden;background:var(--branco);box-shadow:var(--shadow);padding:10px;border:1px solid rgba(255,255,255,.72)}
+    .hero-card img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+    .hero-card:nth-child(1){width:48%;aspect-ratio:1/1;left:0;top:5%;transform:rotate(-3.5deg)}
+    .hero-card:nth-child(2){width:38%;aspect-ratio:9/16;right:10%;top:0;transform:rotate(3deg)}
+    .hero-card:nth-child(3){width:40%;aspect-ratio:9/16;left:14%;bottom:0;transform:rotate(2.5deg)}
+    .hero-card:nth-child(4){width:44%;aspect-ratio:1/1;right:0;bottom:12%;transform:rotate(-3deg)}
+    .hero-card:nth-child(5){width:34%;aspect-ratio:4/5;left:42%;top:38%;z-index:3}
+
+    .section{padding:96px 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:.8fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
+    .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--ciano);margin-bottom:12px}
+    h2{font-size:clamp(36px,5vw,72px);line-height:.94;letter-spacing:-.065em;margin-bottom:0;color:var(--azul);font-weight:900}
+    .section-copy{color:var(--muted);font-size:16px;max-width:720px;margin:0}
+    .overview{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    .metric{background:var(--branco);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s ease}
+    .metric:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .metric strong{display:block;color:var(--terracota);font-size:36px;line-height:1;font-weight:900;margin-bottom:8px}
+    .metric span{display:block;color:var(--muted);font-size:13px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info-card{background:var(--branco);border:1px solid var(--line);border-radius:16px;padding:28px;transition:.25s ease}
+    .info-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .info-card h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);margin-bottom:12px}
+    .info-card p{color:var(--muted);margin:0}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .pill{border:1px solid #e5e7eb;color:#444;padding:2px 8px;border-radius:100px;font-size:7.5pt;background:rgba(255,255,255,.7)}
+    .pill.accent{border-color:var(--ciano);color:var(--ciano)}
+
+    .project{margin-top:46px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.86);border-radius:24px;padding:28px;box-shadow:0 16px 44px rgba(29,58,82,.07)}
+    .project-head{display:grid;grid-template-columns:.72fr 1fr;gap:28px;align-items:end;margin-bottom:24px}
+    .project-number{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700;margin-bottom:10px}
+    h3.project-title{font-size:clamp(28px,4vw,52px);line-height:.98;letter-spacing:-.055em;margin:0;color:var(--azul)}
+    .project-head p{color:var(--muted);margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+    .gallery.gallery-2x2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shot{position:relative;border:0;border-radius:16px;overflow:hidden;background:var(--branco);padding:10px;cursor:zoom-in;transition:.25s ease;min-height:0;aspect-ratio:4/5;box-shadow:0 10px 24px rgba(29,58,82,.08)}
+    .shot:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .shot img{width:100%;height:100%;object-fit:contain;object-position:center;background:rgba(245,239,224,.58);border-radius:10px;transition:.25s ease}
+    .shot.square,.shot.portrait,.shot.featured{grid-column:auto;aspect-ratio:4/5}
+    .shot-caption{position:absolute;left:18px;right:18px;bottom:18px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(29,58,82,.9),rgba(29,58,82,.34));color:white;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:end;opacity:0;transform:translateY(8px);transition:.25s ease;backdrop-filter:blur(10px)}
+    .shot:hover .shot-caption{opacity:1;transform:none}
+    .shot-caption strong{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+    .shot-caption em{font-style:normal;font-size:12px;opacity:.86}
+    .dark-section{background:var(--azul);color:var(--creme);padding:82px 0;margin-top:40px}
+    .dark-section h2{color:var(--creme)}
+    .dark-section .section-copy,.dark-section p{color:rgba(245,239,224,.74)}
+    .dark-section .kicker{color:var(--terracota)}
+    .closing-grid{display:grid;grid-template-columns:.8fr 1fr;gap:28px;align-items:stretch}
+    .closing-card{border:1px solid rgba(245,239,224,.14);background:rgba(255,255,255,.05);border-radius:16px;padding:24px}
+    .closing-card strong{display:block;color:var(--creme);letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+
+    .lightbox{position:fixed;inset:0;background:rgba(16,25,35,.9);z-index:200;display:none;align-items:center;justify-content:center;padding:28px;backdrop-filter:blur(10px)}
+    .lightbox.open{display:flex}
+    .lightbox-panel{position:relative;width:min(1080px,100%);max-height:92vh}
+    .lightbox img{width:100%;max-height:84vh;object-fit:contain;border-radius:16px;background:var(--branco);box-shadow:0 28px 90px rgba(0,0,0,.36)}
+    .lightbox-caption{display:flex;justify-content:space-between;gap:18px;color:white;font-size:14px;margin-top:10px}
+    .lightbox button{position:absolute;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--azul);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .close{right:-16px;top:-16px;width:44px;height:44px;font-size:24px}
+    .prev,.next{top:50%;transform:translateY(-50%);width:44px;height:64px;font-size:26px}
+    .prev{left:-18px}.next{right:-18px}
+
+    @media(max-width:980px){
+      .container{width:min(var(--max),calc(100% - 2.5rem))}
+      .hero-grid,.section-head,.project-head,.info-grid,.closing-grid{grid-template-columns:1fr}
+      .hero-collage{min-height:520px}
+      .overview{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .nav-links{display:none}
+    }
+    @media(max-width:640px){
+      .container{width:min(var(--max),calc(100% - 1.5rem))}
+      .nav-inner{min-height:64px}
+      .hero{padding:56px 0}
+      .hero-collage{min-height:420px}
+      .hero-card{padding:6px;border-radius:18px}
+      .section{padding:68px 0}
+      .overview{grid-template-columns:1fr}
+      .project{padding:18px;border-radius:18px}
+      .gallery{gap:12px}
+      .gallery{grid-template-columns:1fr}
+      .gallery.gallery-2x2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .shot,.shot.featured{min-height:auto}
+      .shot-caption{opacity:1;transform:none}
+      .lightbox{padding:12px}
+      .close{top:-52px;right:0}
+      .prev{left:2px}.next{right:2px}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">DICE <span>Portfolio</span></a>
+      <div class="nav-links">
+        <a href="#projeto">Projeto</a>
+        <a href="#halloween">Halloween</a>
+        <a href="#volta-aulas">Volta às aulas</a>
+        <a href="#promocoes">Promoções</a>
+        <a href="#sintese">Síntese</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Comunicação Visual · Moda Íntima</p>
+        <h1>Outlet <em>Lingerie</em></h1>
+        <p class="lead">Peças digitais desenvolvidas para campanhas sazonais, comunicação promocional e varejo de moda íntima, com foco em impacto visual, leitura rápida e desdobramentos para redes sociais.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projeto">Ver apresentação</a>
+          <a class="btn btn-outline" href="#halloween">Ver peças</a>
+        </div>
+      </div>
+      <div class="hero-collage" aria-label="Colagem de peças Outlet Lingerie">
+        <figure class="hero-card"><img src="assets/halloween-fada.jpg" alt="Peça Halloween Outlet Lingerie"></figure>
+        <figure class="hero-card"><img src="assets/volta-aulas-campo.jpg" alt="Peça Volta às Aulas Outlet Lingerie"></figure>
+        <figure class="hero-card"><img src="assets/linha-exclusiva.jpg" alt="Banner Linha exclusiva Outlet Lingerie"></figure>
+        <figure class="hero-card"><img src="assets/leve5-oliva.jpg" alt="Peça promocional Leve 5 pague 4"></figure>
+        <figure class="hero-card"><img src="assets/frete-gratis.jpg" alt="Banner Frete grátis Outlet Lingerie"></figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="projeto">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">01 Projeto</p>
+            <h2>Campanhas, produto e varejo visual.</h2>
+          </div>
+          <p class="section-copy">A seleção reúne peças de comunicação digital para uma marca de moda íntima, passando por campanhas temáticas, posts promocionais, banners verticais e conteúdos comerciais com foco em produto.</p>
+        </div>
+        <div class="overview">
+          <div class="metric"><strong>16</strong><span>peças selecionadas</span></div>
+          <div class="metric"><strong>4</strong><span>frentes de comunicação</span></div>
+          <div class="metric"><strong>Social</strong><span>formatos para redes e app</span></div>
+          <div class="metric"><strong>KV</strong><span>campanhas e ofertas</span></div>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Proposta</h3>
+            <p>Construir comunicações visuais objetivas para diferentes momentos comerciais da marca, equilibrando desejo de produto, campanha e clareza de mensagem.</p>
+            <div class="pill-row"><span class="pill accent">Design digital</span><span class="pill">Campanhas</span><span class="pill">Varejo</span></div>
+          </article>
+          <article class="info-card">
+            <h3>Entregas</h3>
+            <p>Posts, KVs, banners promocionais, peças verticais, campanhas sazonais, composições de produto e desdobramentos para comunicação digital.</p>
+            <div class="pill-row"><span class="pill accent">Social media</span><span class="pill">Layout</span><span class="pill">Promoção</span><span class="pill">Produto</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="halloween">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">02 Campanha sazonal</p><h2>Halloween editorial.</h2></div>
+          <p class="section-copy">Peças criadas para conectar produtos de lingerie a personagens e fantasias de Halloween, com recorte de produto, atmosfera temática e linguagem de campanha.</p>
+        </div>
+        <article class="project">
+          <div class="project-head">
+            <div><div class="project-number">Campanha 01</div><h3 class="project-title">Monte seu look de Halloween</h3></div>
+            <p>A composição trabalha contraste, teatralidade e associação direta entre produto e look final, aproximando a comunicação promocional de uma narrativa visual mais editorial.</p>
+          </div>
+          <div class="gallery gallery-2x2">
+            <button class="shot square featured" data-src="assets/halloween-fada.jpg" data-title="Look fada" data-group="Halloween editorial" aria-label="Abrir imagem: Look fada">
+  <img src="assets/halloween-fada.jpg" alt="Look fada" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Halloween editorial</strong><em>Look fada</em></span>
+</button>
+            <button class="shot square" data-src="assets/halloween-chapeuzinho.jpg" data-title="Look chapeuzinho" data-group="Halloween editorial" aria-label="Abrir imagem: Look chapeuzinho">
+  <img src="assets/halloween-chapeuzinho.jpg" alt="Look chapeuzinho" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Halloween editorial</strong><em>Look chapeuzinho</em></span>
+</button>
+            <button class="shot square" data-src="assets/halloween-medusa.jpg" data-title="Look Medusa" data-group="Halloween editorial" aria-label="Abrir imagem: Look Medusa">
+  <img src="assets/halloween-medusa.jpg" alt="Look Medusa" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Halloween editorial</strong><em>Look Medusa</em></span>
+</button>
+            <button class="shot square" data-src="assets/halloween-palhaca.jpg" data-title="Look personagem" data-group="Halloween editorial" aria-label="Abrir imagem: Look personagem">
+  <img src="assets/halloween-palhaca.jpg" alt="Look personagem" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Halloween editorial</strong><em>Look personagem</em></span>
+</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="volta-aulas">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">03 Campanha comercial</p><h2>Volta às aulas.</h2></div>
+          <p class="section-copy">Campanha com abordagem de conforto, confiança e rotina, combinando lettering manual, imagens de lifestyle e tabelas promocionais com leitura rápida.</p>
+        </div>
+        <article class="project">
+          <div class="project-head">
+            <div><div class="project-number">Campanha 02</div><h3 class="project-title">Conforto para voltar à rotina</h3></div>
+            <p>As peças variam entre comunicação aspiracional e oferta de produto, mantendo a mensagem clara para canais digitais e ações comerciais.</p>
+          </div>
+          <div class="gallery">
+            <button class="shot portrait featured" data-src="assets/volta-aulas-campo.jpg" data-title="Volta às aulas | Campo" data-group="Volta às aulas" aria-label="Abrir imagem: Volta às aulas | Campo">
+  <img src="assets/volta-aulas-campo.jpg" alt="Volta às aulas | Campo" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Volta às aulas</strong><em>Volta às aulas | Campo</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/volta-aulas-marrom.jpg" data-title="Volta às aulas | Soutien" data-group="Volta às aulas" aria-label="Abrir imagem: Volta às aulas | Soutien">
+  <img src="assets/volta-aulas-marrom.jpg" alt="Volta às aulas | Soutien" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Volta às aulas</strong><em>Volta às aulas | Soutien</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/volta-aulas-conforto.jpg" data-title="Volta às aulas | Conforto" data-group="Volta às aulas" aria-label="Abrir imagem: Volta às aulas | Conforto">
+  <img src="assets/volta-aulas-conforto.jpg" alt="Volta às aulas | Conforto" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Volta às aulas</strong><em>Volta às aulas | Conforto</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/volta-aulas-rosa.webp" data-title="Tabela promocional rosa" data-group="Volta às aulas" aria-label="Abrir imagem: Tabela promocional rosa">
+  <img src="assets/volta-aulas-rosa.webp" alt="Tabela promocional rosa" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Volta às aulas</strong><em>Tabela promocional rosa</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/catalogo-basico-branco.webp" data-title="Básico branco" data-group="Catálogo básico" aria-label="Abrir imagem: Básico branco">
+  <img src="assets/catalogo-basico-branco.webp" alt="Básico branco" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Catálogo básico</strong><em>Básico branco</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/catalogo-basico-preto.webp" data-title="Básico preto" data-group="Catálogo básico" aria-label="Abrir imagem: Básico preto">
+  <img src="assets/catalogo-basico-preto.webp" alt="Básico preto" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Catálogo básico</strong><em>Básico preto</em></span>
+</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="promocoes">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">04 Promoções e banners</p><h2>Oferta, app e sustentação comercial.</h2></div>
+          <p class="section-copy">Peças de varejo com chamadas objetivas, foco em conversão e aplicação em formatos quadrados e verticais para diferentes frentes promocionais.</p>
+        </div>
+        <article class="project">
+          <div class="project-head">
+            <div><div class="project-number">Campanha 03</div><h3 class="project-title">Leve 5, pague 4.</h3></div>
+            <p>Conjunto promocional com a mesma oferta principal, explorando variações de produto, cenário e styling para ampliar a campanha sem perder consistência.</p>
+          </div>
+          <div class="gallery">
+            <button class="shot square" data-src="assets/leve5-oliva.jpg" data-title="Conjunto oliva" data-group="Leve 5, pague 4" aria-label="Abrir imagem: Conjunto oliva">
+  <img src="assets/leve5-oliva.jpg" alt="Conjunto oliva" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Leve 5, pague 4</strong><em>Conjunto oliva</em></span>
+</button>
+            <button class="shot square" data-src="assets/leve5-camisola-preta.jpg" data-title="Camisola preta" data-group="Leve 5, pague 4" aria-label="Abrir imagem: Camisola preta">
+  <img src="assets/leve5-camisola-preta.jpg" alt="Camisola preta" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Leve 5, pague 4</strong><em>Camisola preta</em></span>
+</button>
+            <button class="shot square" data-src="assets/leve5-conjunto-branco.jpg" data-title="Conjunto branco" data-group="Leve 5, pague 4" aria-label="Abrir imagem: Conjunto branco">
+  <img src="assets/leve5-conjunto-branco.jpg" alt="Conjunto branco" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Leve 5, pague 4</strong><em>Conjunto branco</em></span>
+</button>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-head">
+            <div><div class="project-number">Campanha 04</div><h3 class="project-title">Banners de app.</h3></div>
+            <p>Desdobramentos verticais para comunicação de app e redes, priorizando chamada forte, leitura imediata e reconhecimento da marca.</p>
+          </div>
+          <div class="gallery">
+            <button class="shot portrait" data-src="assets/frete-gratis.jpg" data-title="Frete grátis" data-group="Banners de app" aria-label="Abrir imagem: Frete grátis">
+  <img src="assets/frete-gratis.jpg" alt="Frete grátis" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Banners de app</strong><em>Frete grátis</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/linha-exclusiva.jpg" data-title="Linha exclusiva Ticiane Pinheiro" data-group="Banners de app" aria-label="Abrir imagem: Linha exclusiva Ticiane Pinheiro">
+  <img src="assets/linha-exclusiva.jpg" alt="Linha exclusiva Ticiane Pinheiro" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Banners de app</strong><em>Linha exclusiva Ticiane Pinheiro</em></span>
+</button>
+            <button class="shot portrait" data-src="assets/primeira-compra-cupom.jpg" data-title="Cupom primeira compra" data-group="Banners de app" aria-label="Abrir imagem: Cupom primeira compra">
+  <img src="assets/primeira-compra-cupom.jpg" alt="Cupom primeira compra" loading="lazy" decoding="async" />
+  <span class="shot-caption"><strong>Banners de app</strong><em>Cupom primeira compra</em></span>
+</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dark-section" id="sintese">
+      <div class="container closing-grid">
+        <div>
+          <p class="kicker">Síntese</p>
+          <h2>Design aplicado ao ritmo real de uma marca.</h2>
+          <p class="section-copy">O projeto mostra versatilidade na criação de peças para venda, campanha, sazonalidade e fortalecimento de comunicação digital.</p>
+        </div>
+        <div class="info-grid">
+          <article class="closing-card"><strong>Leitura comercial</strong><p>Ofertas, benefícios e produtos organizados para decisão rápida.</p></article>
+          <article class="closing-card"><strong>Variedade estética</strong><p>Do Halloween temático ao banner promocional direto, mantendo intenção e clareza.</p></article>
+          <article class="closing-card"><strong>Entrega digital</strong><p>Peças preparadas para redes sociais, app e campanhas promocionais.</p></article>
+          <article class="closing-card"><strong>Portfólio DICE</strong><p>Interface consistente com a identidade da Diana, deixando a marca do projeto aparecer pelas imagens.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagem ampliada">
+    <div class="lightbox-panel">
+      <button class="close" type="button" aria-label="Fechar">×</button>
+      <button class="prev" type="button" aria-label="Imagem anterior">‹</button>
+      <img id="lightboxImg" src="" alt="" />
+      <button class="next" type="button" aria-label="Próxima imagem">›</button>
+      <div class="lightbox-caption"><strong id="lightboxTitle"></strong><span id="lightboxGroup"></span></div>
+    </div>
+  </div>
+  <script>
+    const images = [{'src': 'assets/halloween-fada.jpg', 'group': 'Halloween editorial', 'title': 'Look fada', 'kind': 'square'}, {'src': 'assets/halloween-chapeuzinho.jpg', 'group': 'Halloween editorial', 'title': 'Look chapeuzinho', 'kind': 'square'}, {'src': 'assets/halloween-medusa.jpg', 'group': 'Halloween editorial', 'title': 'Look Medusa', 'kind': 'square'}, {'src': 'assets/halloween-palhaca.jpg', 'group': 'Halloween editorial', 'title': 'Look personagem', 'kind': 'square'}, {'src': 'assets/volta-aulas-campo.jpg', 'group': 'Volta às aulas', 'title': 'Volta às aulas | Campo', 'kind': 'portrait'}, {'src': 'assets/volta-aulas-marrom.jpg', 'group': 'Volta às aulas', 'title': 'Volta às aulas | Soutien', 'kind': 'portrait'}, {'src': 'assets/volta-aulas-conforto.jpg', 'group': 'Volta às aulas', 'title': 'Volta às aulas | Conforto', 'kind': 'portrait'}, {'src': 'assets/volta-aulas-rosa.webp', 'group': 'Volta às aulas', 'title': 'Tabela promocional rosa', 'kind': 'portrait'}, {'src': 'assets/catalogo-basico-branco.webp', 'group': 'Catálogo básico', 'title': 'Básico branco', 'kind': 'portrait'}, {'src': 'assets/catalogo-basico-preto.webp', 'group': 'Catálogo básico', 'title': 'Básico preto', 'kind': 'portrait'}, {'src': 'assets/leve5-oliva.jpg', 'group': 'Leve 5, pague 4', 'title': 'Conjunto oliva', 'kind': 'square'}, {'src': 'assets/leve5-camisola-preta.jpg', 'group': 'Leve 5, pague 4', 'title': 'Camisola preta', 'kind': 'square'}, {'src': 'assets/leve5-conjunto-branco.jpg', 'group': 'Leve 5, pague 4', 'title': 'Conjunto branco', 'kind': 'square'}, {'src': 'assets/frete-gratis.jpg', 'group': 'Banners de app', 'title': 'Frete grátis', 'kind': 'portrait'}, {'src': 'assets/linha-exclusiva.jpg', 'group': 'Banners de app', 'title': 'Linha exclusiva Ticiane Pinheiro', 'kind': 'portrait'}, {'src': 'assets/primeira-compra-cupom.jpg', 'group': 'Banners de app', 'title': 'Cupom primeira compra', 'kind': 'portrait'}];
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (height > 0 ? (window.scrollY / height) * 100 : 0) + '%';
+    }, { passive: true });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxGroup = document.getElementById('lightboxGroup');
+    let currentIndex = 0;
+
+    function renderLightbox() {
+      const item = images[currentIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxGroup.textContent = item.group;
+    }
+    function openLightbox(src) {
+      const found = images.findIndex(item => item.src === src);
+      currentIndex = found >= 0 ? found : 0;
+      renderLightbox();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+    function nextImage(direction) {
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      renderLightbox();
+    }
+
+    document.querySelectorAll('.shot').forEach(button => button.addEventListener('click', () => openLightbox(button.dataset.src)));
+    document.querySelector('.close').addEventListener('click', closeLightbox);
+    document.querySelector('.prev').addEventListener('click', () => nextImage(-1));
+    document.querySelector('.next').addEventListener('click', () => nextImage(1));
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    window.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowRight') nextImage(1);
+      if (event.key === 'ArrowLeft') nextImage(-1);
+    });
+  </script>
+</body>
+</html>

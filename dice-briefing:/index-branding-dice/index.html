@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DICE | Projeto de Branding | Diana Centurion</title>
+  <meta name="description" content="Projeto DICE apresentado no portfólio de Diana Centurion, com branding estratégico, identidade visual, direção de arte, sistema visual e aplicações de marca." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#1D3A52;
+      --ciano:#4E808E;
+      --terracota:#C8622A;
+      --areia:#CA8A52;
+      --creme:#F5EFE0;
+      --branco:#FFFFFF;
+      --cinza:#444444;
+      --line:#e5e7eb;
+      --soft:rgba(29,58,82,.68);
+      --shadow:0 16px 40px rgba(29,58,82,.12);
+      --max:1200px;
+      --radius:16px;
+      --transition:.25s ease;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Fira Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--creme);
+      color:var(--azul);
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:geometricPrecision;
+    }
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    .container{
+      width:min(var(--max),calc(100% - 4rem));
+      margin-inline:auto;
+    }
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(245,239,224,.9);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(29,58,82,.10);
+    }
+    .nav-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:2rem;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      font-weight:900;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-size:.78rem;
+    }
+    .brand-mark{
+      width:34px;
+      height:34px;
+      border:2px solid var(--ciano);
+      display:grid;
+      place-items:center;
+      color:var(--terracota);
+      line-height:1;
+      border-radius:50%;
+      letter-spacing:-.07em;
+      font-weight:900;
+      font-size:.88rem;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.6rem;
+      color:rgba(29,58,82,.72);
+      font-size:.78rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .nav-links a{transition:color var(--transition)}
+    .nav-links a:hover{color:var(--terracota)}
+
+    .btn-row{display:flex;gap:.85rem;flex-wrap:wrap;align-items:center}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:.85rem 2rem;
+      border-radius:4px;
+      border:2px solid transparent;
+      font-weight:700;
+      font-size:.82rem;
+      letter-spacing:.11em;
+      text-transform:uppercase;
+      transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition);
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:var(--terracota);
+      color:var(--branco);
+      border-color:var(--terracota);
+    }
+    .btn-primary:hover{
+      background:transparent;
+      color:var(--terracota);
+    }
+    .btn-outline{
+      background:transparent;
+      color:var(--azul);
+      border-color:var(--azul);
+    }
+    .btn-outline:hover{
+      background:var(--azul);
+      color:var(--creme);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:7.5rem 0 6rem;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -10% 6% auto;
+      width:42vw;
+      height:42vw;
+      min-width:360px;
+      min-height:360px;
+      background:radial-gradient(circle,rgba(78,128,142,.18),transparent 68%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:3rem;
+      align-items:center;
+    }
+    .eyebrow{
+      margin:0 0 1rem;
+      color:var(--ciano);
+      font-size:.78rem;
+      font-weight:900;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+    }
+    h1{
+      margin:0;
+      max-width:720px;
+      font-size:clamp(4.2rem,9vw,8.8rem);
+      line-height:.86;
+      letter-spacing:-.075em;
+      font-weight:900;
+    }
+    .hero-title-accent{color:var(--terracota)}
+    .lead{
+      margin:1.45rem 0 0;
+      max-width:580px;
+      color:var(--soft);
+      font-size:clamp(1rem,1.5vw,1.18rem);
+      line-height:1.7;
+    }
+    .hero-actions{margin-top:2rem}
+    .hero-media{
+      position:relative;
+      border-radius:24px;
+      overflow:hidden;
+      background:var(--branco);
+      box-shadow:0 26px 80px rgba(29,58,82,.16);
+      border:1px solid rgba(29,58,82,.08);
+    }
+    .hero-media img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+    .hero-media-caption{
+      position:absolute;
+      left:1rem;
+      bottom:1rem;
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      padding:.55rem .7rem;
+      background:rgba(255,255,255,.78);
+      color:var(--azul);
+      backdrop-filter:blur(14px);
+      border-radius:999px;
+      font-size:.72rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-weight:700;
+    }
+    .hero-media-caption::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--terracota);
+    }
+
+    .section{
+      padding:6.5rem 0;
+      border-top:1px solid rgba(29,58,82,.10);
+    }
+    .section-dark{
+      background:var(--azul);
+      color:var(--creme);
+      border-top:0;
+    }
+    .section-head{
+      display:grid;
+      grid-template-columns:.74fr 1fr;
+      gap:2rem;
+      align-items:end;
+      margin-bottom:2rem;
+    }
+    .kicker{
+      margin:0 0 .65rem;
+      color:var(--terracota);
+      font-size:.76rem;
+      font-weight:900;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+    }
+    .section-dark .kicker{color:var(--areia)}
+    h2{
+      margin:0;
+      max-width:720px;
+      font-size:clamp(2.35rem,4.8vw,4.7rem);
+      line-height:.94;
+      letter-spacing:-.06em;
+      font-weight:900;
+    }
+    .intro{
+      margin:0;
+      max-width:700px;
+      color:var(--soft);
+      font-size:1.05rem;
+      line-height:1.75;
+    }
+    .section-dark .intro{color:rgba(245,239,224,.76)}
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1rem;
+      margin-top:2rem;
+    }
+    .info-card{
+      background:var(--branco);
+      border-radius:var(--radius);
+      padding:1.35rem;
+      border:1px solid rgba(29,58,82,.08);
+      transition:transform var(--transition),box-shadow var(--transition);
+    }
+    .info-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .info-label{
+      margin:0 0 .45rem;
+      color:var(--ciano);
+      font-size:.72rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:900;
+    }
+    .info-value{
+      margin:0;
+      font-size:.98rem;
+      color:var(--azul);
+      font-weight:500;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1.04fr .96fr;
+      gap:1.25rem;
+      align-items:stretch;
+    }
+    .text-panel,
+    .deliver-panel{
+      background:var(--branco);
+      border-radius:24px;
+      border:1px solid rgba(29,58,82,.08);
+      padding:2rem;
+    }
+    .text-panel p{
+      margin:0;
+      color:var(--cinza);
+      font-size:1.02rem;
+      line-height:1.85;
+    }
+    .text-panel p + p{margin-top:1rem}
+    .panel-title{
+      margin:0 0 1.2rem;
+      color:var(--azul);
+      font-size:.82rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-weight:900;
+    }
+    .pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      min-height:28px;
+      padding:2px 8px;
+      border-radius:100px;
+      border:1px solid var(--line);
+      color:var(--cinza);
+      background:#fff;
+      font-size:7.5pt;
+      font-weight:500;
+      letter-spacing:.02em;
+    }
+    .pill.accent{
+      border-color:var(--ciano);
+      color:var(--ciano);
+    }
+
+    .direction-grid{
+      display:grid;
+      grid-template-columns:.82fr 1.18fr;
+      gap:2rem;
+      align-items:center;
+    }
+    .direction-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(245,239,224,.12);
+      border-radius:24px;
+      padding:2rem;
+    }
+    .direction-card p:not(.kicker){
+      margin:0;
+      color:rgba(245,239,224,.8);
+      font-size:1.02rem;
+      line-height:1.85;
+    }
+    .direction-media{
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 26px 80px rgba(0,0,0,.22);
+      border:1px solid rgba(245,239,224,.10);
+    }
+    .direction-media img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+
+    .palette-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:1rem;
+      margin-top:2rem;
+    }
+    .swatch{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      overflow:hidden;
+      transition:transform var(--transition),background var(--transition);
+    }
+    .swatch:hover{transform:translateY(-6px);background:rgba(255,255,255,.08)}
+    .swatch-color{height:124px}
+    .swatch-copy{padding:1rem}
+    .swatch-copy strong{
+      display:block;
+      color:var(--creme);
+      font-size:.85rem;
+      margin-bottom:.1rem;
+    }
+    .swatch-copy span{
+      display:block;
+      color:rgba(245,239,224,.58);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:.72rem;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:1.2rem;
+    }
+    .project-card{
+      grid-column:span 6;
+      background:var(--branco);
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(29,58,82,.08);
+      transition:transform var(--transition),box-shadow var(--transition);
+    }
+    .project-card.large{grid-column:span 12}
+    .project-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+    }
+    .image-button{
+      display:block;
+      width:100%;
+      padding:0;
+      border:0;
+      background:transparent;
+      cursor:zoom-in;
+      text-align:left;
+    }
+    .image-button img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+    .project-card.large .image-button img{aspect-ratio:16/9}
+    .card-copy{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      padding:1.1rem 1.25rem 1.25rem;
+      border-top:1px solid rgba(29,58,82,.08);
+    }
+    .card-copy h3{
+      margin:0;
+      font-size:.95rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--azul);
+    }
+    .card-copy p{
+      margin:.25rem 0 0;
+      color:var(--soft);
+      font-size:.88rem;
+      max-width:520px;
+    }
+    .card-copy span{
+      color:var(--ciano);
+      font-weight:700;
+      font-size:.74rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .closing{
+      padding:5rem 0;
+      background:linear-gradient(135deg,var(--azul),#142b3e);
+      color:var(--creme);
+    }
+    .closing-grid{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:2rem;
+      align-items:end;
+    }
+    .closing p:not(.kicker){
+      margin:.7rem 0 0;
+      max-width:720px;
+      color:rgba(245,239,224,.78);
+      font-size:clamp(1.25rem,2.2vw,1.85rem);
+      line-height:1.35;
+      letter-spacing:-.03em;
+    }
+    .footer-links{
+      display:flex;
+      gap:.85rem;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .closing .btn-outline{border-color:var(--creme);color:var(--creme)}
+    .closing .btn-outline:hover{background:var(--creme);color:var(--azul)}
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      z-index:999;
+      display:none;
+      place-items:center;
+      background:rgba(11,24,34,.88);
+      backdrop-filter:blur(14px);
+      padding:2rem;
+    }
+    .lightbox.open{display:grid}
+    .lightbox img{
+      max-width:min(1200px,96vw);
+      max-height:88vh;
+      border-radius:18px;
+      background:#fff;
+      box-shadow:0 28px 80px rgba(0,0,0,.42);
+    }
+    .lightbox-close{
+      position:absolute;
+      top:1.2rem;
+      right:1.2rem;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:0;
+      background:rgba(255,255,255,.14);
+      color:#fff;
+      font-size:1.55rem;
+      cursor:pointer;
+      transition:background var(--transition);
+    }
+    .lightbox-close:hover{background:var(--terracota)}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .65s ease,transform .65s ease;
+    }
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:980px){
+      .hero-grid,
+      .section-head,
+      .split,
+      .direction-grid,
+      .closing-grid{
+        grid-template-columns:1fr;
+      }
+      .hero{padding:5rem 0 4.5rem}
+      .info-grid{grid-template-columns:repeat(2,1fr)}
+      .palette-grid{grid-template-columns:repeat(3,1fr)}
+      .project-card,.project-card.large{grid-column:span 12}
+      .project-card.large .image-button img{aspect-ratio:4/3}
+      .footer-links{justify-content:flex-start}
+    }
+
+    @media(max-width:768px){
+      .container{width:min(var(--max),calc(100% - 2.5rem))}
+      .nav-inner{min-height:auto;padding:1rem 0;align-items:flex-start;flex-direction:column;gap:.85rem}
+      .nav-links{width:100%;overflow-x:auto;gap:1.1rem;padding-bottom:.15rem}
+      .nav-links::-webkit-scrollbar{display:none}
+      h1{font-size:clamp(3.5rem,18vw,5.6rem)}
+      .section{padding:4.25rem 0}
+      .info-grid,.palette-grid{grid-template-columns:1fr}
+      .text-panel,.deliver-panel,.direction-card{padding:1.4rem}
+      .card-copy{display:block}
+      .card-copy span{display:block;margin-top:.7rem}
+    }
+
+    @media(max-width:520px){
+      .container{width:min(var(--max),calc(100% - 2rem))}
+      .hero-media-caption{position:static;border-radius:0;background:#fff;padding:.8rem 1rem;border-top:1px solid rgba(29,58,82,.08)}
+      .btn{width:100%}
+      .swatch-color{height:96px}
+      .closing{padding:4rem 0}
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="nav" aria-label="Navegação do projeto">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Voltar ao topo">
+        <span class="brand-mark">di</span>
+        <span>DICE Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projeto">Projeto</a>
+        <a href="#proposta">Proposta</a>
+        <a href="#direcao">Direção</a>
+        <a href="#sistema">Sistema</a>
+        <a href="#aplicacoes">Aplicações</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal visible">
+        <p class="eyebrow">Branding estratégico · Marca autoral</p>
+        <h1>DI<span class="hero-title-accent">CE</span></h1>
+        <p class="lead">Identidade visual para uma marca de design estratégico, criada para traduzir direção de marca, presença visual e linguagem autoral em diferentes pontos de contato.</p>
+        <div class="hero-actions btn-row">
+          <a class="btn btn-primary" href="#aplicacoes">Ver aplicações</a>
+          <a class="btn btn-outline" href="#projeto">Ver projeto</a>
+        </div>
+      </div>
+      <div class="hero-media reveal visible" style="transition-delay:.12s">
+        <img src="assets/mockups/app-icon.jpg" alt="Aplicação da marca DICE em ícone de aplicativo" loading="eager">
+        <span class="hero-media-caption">Brand & Visual Design</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="projeto">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Projeto</p>
+            <h2>Uma marca para comunicar decisão visual.</h2>
+          </div>
+          <p class="intro">DICE é uma marca autoral de design criada para apresentar uma atuação em branding estratégico, identidade visual e direção de arte com linguagem sofisticada, clara e intencional.</p>
+        </div>
+
+        <div class="info-grid reveal" style="transition-delay:.08s">
+          <article class="info-card">
+            <p class="info-label">Marca</p>
+            <p class="info-value">DICE</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label">Categoria</p>
+            <p class="info-value">Branding estratégico</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label">Atuação</p>
+            <p class="info-value">Identidade visual e direção de arte</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label">Segmento</p>
+            <p class="info-value">Design · Lifestyle · Marcas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proposta">
+      <div class="container split">
+        <div class="text-panel reveal">
+          <p class="panel-title">Proposta</p>
+          <p>A proposta foi desenvolver uma identidade visual própria para posicionar a DICE como uma marca de branding estratégico, unindo clareza, sofisticação e personalidade em uma linguagem aplicável ao digital, impresso, produto e experiência.</p>
+          <p>O sistema parte da ideia de design como escolha: cada cor, forma, textura e aplicação sustenta uma presença visual organizada, com contraste entre racionalidade, sensibilidade e direção criativa.</p>
+        </div>
+        <div class="deliver-panel reveal" style="transition-delay:.1s">
+          <p class="panel-title">Entregas</p>
+          <div class="pills">
+            <span class="pill accent">Branding estratégico</span>
+            <span class="pill accent">Identidade visual</span>
+            <span class="pill accent">Direção de arte</span>
+            <span class="pill">Logo e símbolo</span>
+            <span class="pill">Paleta cromática</span>
+            <span class="pill">Tipografia</span>
+            <span class="pill">Sistema gráfico</span>
+            <span class="pill">Papelaria institucional</span>
+            <span class="pill">Aplicações digitais</span>
+            <span class="pill">Itens de marca</span>
+            <span class="pill">Mockups</span>
+            <span class="pill">Linguagem visual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="direcao">
+      <div class="container direction-grid">
+        <div class="direction-card reveal">
+          <p class="kicker">Direção visual</p>
+          <h2>Clareza estratégica com presença sensorial.</h2>
+          <p style="margin-top:1.4rem">A direção visual combina base editorial, contraste cromático e aplicações lifestyle para criar uma marca contemporânea, sofisticada e fácil de reconhecer. O azul profundo sustenta autoridade e estrutura; o ciano traz frescor; o terracota cria ponto de energia, desejo e ação.</p>
+        </div>
+        <button class="image-button direction-media reveal" style="transition-delay:.12s" data-full="assets/mockups/papelaria-institucional.jpg" aria-label="Ampliar papelaria institucional DICE">
+          <img src="assets/mockups/papelaria-institucional.jpg" alt="DICE aplicada em papelaria institucional, cartão, envelope e caderno" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="sistema">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Sistema visual</p>
+            <h2>Cores para uma marca firme, criativa e memorável.</h2>
+          </div>
+          <p class="intro">A paleta sustenta a identidade DICE com equilíbrio entre profundidade, contraste e calor. O ciano e o terracota aparecem como destaques principais, criando ritmo e assinatura visual dentro de uma base editorial limpa.</p>
+        </div>
+        <div class="palette-grid reveal" style="transition-delay:.08s">
+          <article class="swatch">
+            <div class="swatch-color" style="background:#1D3A52"></div>
+            <div class="swatch-copy"><strong>Azul profundo</strong><span>#1D3A52</span></div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#4E808E"></div>
+            <div class="swatch-copy"><strong>Ciano mediterrâneo</strong><span>#4E808E</span></div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#C8622A"></div>
+            <div class="swatch-copy"><strong>Terracota</strong><span>#C8622A</span></div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#CA8A52"></div>
+            <div class="swatch-copy"><strong>Areia</strong><span>#CA8A52</span></div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#F5EFE0"></div>
+            <div class="swatch-copy"><strong>Creme</strong><span>#F5EFE0</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aplicacoes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Aplicações</p>
+            <h2>Desdobramentos para uma marca viva.</h2>
+          </div>
+          <p class="intro">As aplicações mostram a marca em uso: ambiente digital, materiais institucionais, produtos, vestuário, embalagem e objetos de rotina, sempre com a mesma lógica visual.</p>
+        </div>
+
+        <div class="gallery">
+          <article class="project-card large reveal">
+            <button class="image-button" data-full="assets/mockups/papelaria-institucional.jpg" aria-label="Ampliar papelaria institucional DICE">
+              <img src="assets/mockups/papelaria-institucional.jpg" alt="DICE aplicada em papelaria institucional" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Papelaria institucional</h3>
+                <p>Sistema aplicado em cartão, papel timbrado, envelope, caderno e elementos de apoio da marca.</p>
+              </div>
+              <span>Identidade visual</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.06s">
+            <button class="image-button" data-full="assets/mockups/app-icon.jpg" aria-label="Ampliar ícone de aplicativo DICE">
+              <img src="assets/mockups/app-icon.jpg" alt="DICE aplicada em ícone de aplicativo" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Ícone digital</h3>
+                <p>Aplicação da marca em interface mobile, reforçando presença digital e reconhecimento.</p>
+              </div>
+              <span>Digital</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.12s">
+            <button class="image-button" data-full="assets/mockups/jaqueta-lifestyle.jpg" aria-label="Ampliar jaqueta DICE">
+              <img src="assets/mockups/jaqueta-lifestyle.jpg" alt="DICE aplicada em jaqueta azul" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Vestuário</h3>
+                <p>Aplicação minimalista em peça lifestyle, com presença discreta e premium.</p>
+              </div>
+              <span>Marca vestível</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.18s">
+            <button class="image-button" data-full="assets/mockups/bone-bordado.jpg" aria-label="Ampliar boné DICE">
+              <img src="assets/mockups/bone-bordado.jpg" alt="DICE aplicada em boné bordado" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Boné bordado</h3>
+                <p>Símbolo aplicado em produto de marca com acabamento limpo e cotidiano.</p>
+              </div>
+              <span>Produto</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.24s">
+            <button class="image-button" data-full="assets/mockups/caneca-lifestyle.jpg" aria-label="Ampliar caneca DICE">
+              <img src="assets/mockups/caneca-lifestyle.jpg" alt="DICE aplicada em caneca" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Caneca lifestyle</h3>
+                <p>Marca aplicada em objeto de rotina, aproximando o sistema visual de momentos reais.</p>
+              </div>
+              <span>Lifestyle</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.3s">
+            <button class="image-button" data-full="assets/mockups/ecobag-conceito.jpg" aria-label="Ampliar ecobag DICE">
+              <img src="assets/mockups/ecobag-conceito.jpg" alt="DICE aplicada em ecobag" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Ecobag</h3>
+                <p>Aplicação em material de circulação, com símbolo em destaque e fundo quente.</p>
+              </div>
+              <span>Merchandising</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.36s">
+            <button class="image-button" data-full="assets/mockups/display-promocional.jpg" aria-label="Ampliar display promocional DICE">
+              <img src="assets/mockups/display-promocional.jpg" alt="DICE aplicada em display promocional" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Display promocional</h3>
+                <p>Aplicação em comunicação de marca, unindo foto, grid e repetição tipográfica.</p>
+              </div>
+              <span>Campanha</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.42s">
+            <button class="image-button" data-full="assets/mockups/fita-personalizada.jpg" aria-label="Ampliar fita personalizada DICE">
+              <img src="assets/mockups/fita-personalizada.jpg" alt="DICE aplicada em fita personalizada" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Fita personalizada</h3>
+                <p>Repetição do símbolo como recurso gráfico para embalagem e acabamento de entrega.</p>
+              </div>
+              <span>Embalagem</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="transition-delay:.48s">
+            <button class="image-button" data-full="assets/mockups/tag-produto.jpg" aria-label="Ampliar tag de produto DICE">
+              <img src="assets/mockups/tag-produto.jpg" alt="DICE aplicada em tag de produto" loading="lazy">
+            </button>
+            <div class="card-copy">
+              <div>
+                <h3>Tag de produto</h3>
+                <p>Aplicação direta e elegante em etiqueta, com contraste entre material claro e fundo escuro.</p>
+              </div>
+              <span>Detalhe</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <div class="container closing-grid">
+      <div>
+        <p class="kicker">Síntese</p>
+        <p>Projeto de branding desenvolvido para posicionar a DICE como uma marca de design estratégico, com identidade própria, presença visual consistente e aplicações pensadas para digital, impresso, produto e experiência.</p>
+      </div>
+      <div class="footer-links">
+        <a class="btn btn-primary" href="#top">Voltar ao topo</a>
+        <a class="btn btn-outline" href="../index.html">Todos os projetos</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="closeLightbox" aria-label="Fechar imagem ampliada">×</button>
+    <img id="lightboxImg" alt="Imagem ampliada do projeto DICE">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    function openLightbox(src){
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-full]').forEach(item=>{
+      item.addEventListener('click',()=>openLightbox(item.dataset.full));
+    });
+    closeLightbox.addEventListener('click',closeLb);
+    lightbox.addEventListener('click',event=>{ if(event.target === lightbox) closeLb(); });
+    window.addEventListener('keydown',event=>{ if(event.key === 'Escape') closeLb(); });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12});
+    reveals.forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

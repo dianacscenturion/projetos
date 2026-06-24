@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuBuild System | Projeto DICE</title>
+<meta name="description" content="Página de portfólio do projeto DocuBuild System, com branding estratégico, identidade visual, direção de arte e aplicações institucionais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1D3A52;
+  --azul-profundo:#10283D;
+  --ciano:#4E808E;
+  --terracota:#C8622A;
+  --areia:#CA8A52;
+  --creme:#F5EFE0;
+  --branco:#FFFFFF;
+  --grafite:#1E1E1E;
+  --muted:rgba(29,58,82,.68);
+  --line:rgba(29,58,82,.12);
+  --shadow:0 16px 40px rgba(29,58,82,.12);
+  --shadow-strong:0 28px 80px rgba(16,40,61,.22);
+  --max:1200px;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Fira Sans',system-ui,sans-serif;background:var(--creme);color:var(--azul);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;}
+.container{width:min(var(--max),calc(100% - 4rem));margin:0 auto;}
+.section{padding:104px 0;position:relative;}
+.section-dark{background:var(--azul-profundo);color:var(--creme);}
+.section-soft{background:linear-gradient(180deg,var(--creme),#F8F1E4);}
+.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ciano);font-weight:700;margin-bottom:14px;}
+.section-dark .kicker{color:var(--ciano);}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;}
+h1{font-size:clamp(46px,7.5vw,92px);line-height:.92;color:var(--creme);}
+h1 span{display:block;color:var(--terracota);}
+h2{font-size:clamp(34px,5vw,64px);line-height:.98;}
+h2 em{font-style:normal;color:var(--terracota);}
+h3{font-size:22px;line-height:1.15;}
+p{font-size:15px;line-height:1.75;color:var(--muted);font-weight:300;}
+.section-dark p{color:rgba(245,239,224,.74);}
+.nav{position:fixed;z-index:100;top:0;left:0;right:0;transition:.25s ease;padding:22px 0;color:var(--creme);}
+.nav.scrolled{background:rgba(16,40,61,.92);backdrop-filter:blur(14px);padding:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.12);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{font-size:20px;letter-spacing:.42em;font-weight:500;line-height:1;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,239,224,.78);transition:.25s ease;}
+.nav-links a:hover{color:var(--terracota);}
+.menu-btn{display:none;background:transparent;border:0;color:var(--creme);font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
+.hero{min-height:100vh;background:radial-gradient(circle at 78% 18%,rgba(200,98,42,.20),transparent 28%),linear-gradient(160deg,var(--azul-profundo),var(--azul) 58%,#0C1F30);display:flex;align-items:center;padding:132px 0 78px;color:var(--creme);position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;right:-12vw;bottom:-22vw;width:58vw;height:58vw;border:1px solid rgba(245,239,224,.08);border-radius:50%;}
+.hero::after{content:"";position:absolute;left:-18vw;top:-20vw;width:52vw;height:52vw;border:1px solid rgba(200,98,42,.10);border-radius:50%;}
+.hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:center;position:relative;z-index:2;}
+.hero-copy{max-width:620px;}
+.hero-lead{margin-top:24px;font-size:17px;line-height:1.78;color:rgba(245,239,224,.76);}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(245,239,224,.20);border-radius:999px;padding:8px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,224,.72);}
+.hero-media{border:0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-strong);background:rgba(255,255,255,.06);padding:14px;transform:rotate(-1.2deg);cursor:zoom-in;}
+.hero-media img{border-radius:20px;width:100%;aspect-ratio:3/2;object-fit:cover;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.85rem 2rem;border-radius:4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;transition:.25s ease;}
+.btn-primary{background:var(--terracota);color:var(--branco);border:2px solid var(--terracota);}
+.btn-primary:hover{background:transparent;color:var(--terracota);}
+.btn-outline{background:transparent;color:var(--creme);border:2px solid rgba(245,239,224,.55);}
+.btn-outline:hover{background:var(--creme);color:var(--azul);border-color:var(--creme);}
+.overview-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start;}
+.info-card{background:var(--branco);border-radius:var(--radius);padding:28px;border:1px solid var(--line);box-shadow:var(--shadow);}
+.info-list{display:grid;gap:18px;margin-top:22px;}
+.info-item{display:flex;justify-content:space-between;gap:18px;padding-bottom:15px;border-bottom:1px solid var(--line);}
+.info-item:last-child{border-bottom:0;padding-bottom:0;}
+.info-item span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ciano);font-weight:700;}
+.info-item strong{font-size:13px;font-weight:500;text-align:right;color:var(--azul);}
+.text-panel{display:grid;gap:20px;}
+.large-copy{font-size:clamp(22px,3vw,36px);line-height:1.22;letter-spacing:-.04em;color:var(--azul);font-weight:300;}
+.large-copy strong{color:var(--terracota);font-weight:400;}
+.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:42px;}
+.card{background:var(--branco);border-radius:var(--radius);padding:24px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,58,82,.08);transition:transform .25s ease, box-shadow .25s ease;}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(29,58,82,.12);}
+.card-number{font-size:11px;letter-spacing:.18em;color:var(--terracota);font-weight:700;margin-bottom:18px;}
+.card h3{font-size:19px;margin-bottom:10px;color:var(--azul);}
+.card p{font-size:13px;line-height:1.65;}
+.direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+.image-panel{position:relative;border:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-strong);background:rgba(255,255,255,.05);cursor:zoom-in;}
+.image-panel img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.image-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 54%,rgba(16,40,61,.58));pointer-events:none;}
+.visual-list{display:grid;gap:18px;margin-top:34px;}
+.visual-item{display:grid;grid-template-columns:86px 1fr;gap:18px;padding:18px 0;border-top:1px solid rgba(245,239,224,.14);}
+.visual-item span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota);font-weight:700;}
+.visual-item p{font-size:14px;line-height:1.65;}
+.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:42px;}
+.system-card{background:var(--branco);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,58,82,.08);transition:.25s ease;}
+.system-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.system-head{height:9px;background:linear-gradient(90deg,var(--ciano),var(--terracota));}
+.system-card-content{padding:26px;}
+.system-card h3{font-size:21px;margin-bottom:10px;}
+.system-card p{font-size:13px;}
+.gallery-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:end;margin-bottom:42px;}
+.gallery-head p{max-width:620px;}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.project-card{background:var(--branco);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(29,58,82,.08);transition:.25s ease;}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.project-card.featured{grid-column:1/-1;}
+.project-card figure{position:relative;overflow:hidden;background:var(--azul-profundo);cursor:zoom-in;}
+.project-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease;}
+.project-card.featured img{aspect-ratio:16/9;}
+.project-card:hover img{transform:scale(1.035);}
+.project-card-content{padding:22px;min-height:132px;}
+.project-card-content span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota);font-weight:700;margin-bottom:10px;}
+.project-card-content h3{font-size:21px;margin-bottom:9px;color:var(--azul);}
+.project-card-content p{font-size:13px;line-height:1.65;}
+.expand{position:absolute;right:14px;bottom:14px;background:rgba(245,239,224,.92);color:var(--azul);border-radius:999px;padding:8px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:0;transform:translateY(6px);transition:.25s ease;}
+.project-card:hover .expand{opacity:1;transform:translateY(0);}
+.footer{background:var(--azul-profundo);color:var(--creme);padding:42px 0;}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.footer-brand{font-size:18px;letter-spacing:.38em;}
+.footer p{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,224,.42);}
+.lightbox{position:fixed;inset:0;background:rgba(7,18,28,.88);backdrop-filter:blur(14px);z-index:1000;display:none;align-items:center;justify-content:center;padding:clamp(18px,4vw,56px);}
+.lightbox.open{display:flex;}
+.lightbox-box{width:min(1180px,100%);max-height:92vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:22px;align-items:end;}
+.lightbox-img{width:100%;max-height:92vh;object-fit:contain;border-radius:24px;background:rgba(255,255,255,.08);box-shadow:0 28px 80px rgba(0,0,0,.35);}
+.lightbox-caption{background:var(--creme);border-radius:22px;padding:24px;color:var(--azul);box-shadow:0 20px 55px rgba(0,0,0,.22);}
+.lightbox-caption h3{font-size:18px;margin-bottom:10px;}
+.lightbox-caption p{font-size:13px;line-height:1.65;}
+.lightbox-close{position:fixed;top:22px;right:24px;width:44px;height:44px;border-radius:999px;border:1px solid rgba(245,239,224,.24);background:rgba(245,239,224,.08);color:var(--creme);font-size:28px;cursor:pointer;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:980px){.hero-grid,.overview-grid,.direction-grid,.gallery-head{grid-template-columns:1fr;}.cards-grid{grid-template-columns:repeat(2,1fr)}.system-grid,.gallery{grid-template-columns:repeat(2,1fr)}.hero-media{transform:none}.section{padding:82px 0}.gallery-head{display:block}.gallery-head p{margin-top:16px}.visual-item{grid-template-columns:1fr;gap:8px}.lightbox-box{grid-template-columns:1fr;}.lightbox-img{max-height:70vh;}}
+@media(max-width:768px){.container{width:min(100% - 2rem,var(--max));}.nav-links{position:absolute;top:62px;right:1rem;left:1rem;display:none;flex-direction:column;align-items:flex-start;background:rgba(16,40,61,.96);border:1px solid rgba(245,239,224,.12);border-radius:18px;padding:18px;}.nav-links.open{display:flex}.menu-btn{display:block}.hero{padding-top:116px}.cards-grid,.system-grid,.gallery{grid-template-columns:1fr}.footer-inner{flex-direction:column;text-align:center}.btn{width:100%;}.project-card.featured img{aspect-ratio:4/3;}.project-card-content{min-height:auto;}h1{font-size:clamp(42px,14vw,68px)}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top">DICE</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#proposta">Proposta</a></li>
+      <li><a href="#direcao">Direção Visual</a></li>
+      <li><a href="#sistema">Sistema Visual</a></li>
+      <li><a href="#aplicacoes">Aplicações</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="kicker">DocuBuild System · Branding estratégico</p>
+      <h1>DocuBuild <span>System</span></h1>
+      <p class="hero-lead">Identidade visual para uma solução de gestão documental voltada a empresas terceirizadas da construção civil, com foco em organização, liberação documental e presença institucional.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#aplicacoes">Ver aplicações</a>
+        <a class="btn btn-outline" href="#direcao">Direção visual</a>
+        <a class="btn btn-outline" href="#projeto">Entender projeto</a>
+      </div>
+      <div class="meta-row">
+        <span class="pill">Branding</span>
+        <span class="pill">Construção civil</span>
+        <span class="pill">Gestão documental</span>
+        <span class="pill">Institucional</span>
+      </div>
+    </div>
+    <button class="hero-media reveal" data-lightbox="assets/img/arquivos.jpg" data-title="Sistema visual aplicado" data-desc="Aplicação da identidade DocuBuild System em caixas, pastas e materiais de gestão documental.">
+      <img src="assets/img/arquivos.jpg" alt="DocuBuild System aplicada em caixas, pastas e materiais de gestão documental">
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="section section-soft" id="projeto">
+    <div class="container overview-grid">
+      <aside class="info-card reveal">
+        <p class="kicker">Projeto</p>
+        <h3>Resumo executivo</h3>
+        <div class="info-list">
+          <div class="info-item"><span>Marca</span><strong>DocuBuild System</strong></div>
+          <div class="info-item"><span>Categoria</span><strong>Construção civil</strong></div>
+          <div class="info-item"><span>Atuação</span><strong>Branding e identidade visual</strong></div>
+          <div class="info-item"><span>Aplicações</span><strong>Digital, papelaria e ambiente</strong></div>
+          <div class="info-item"><span>Foco</span><strong>Organização e confiança</strong></div>
+        </div>
+      </aside>
+      <div class="text-panel reveal">
+        <p class="kicker">Visão geral</p>
+        <p class="large-copy">DocuBuild System traduz método, precisão e confiança em uma marca com <strong>estrutura técnica, presença institucional e linguagem visual sólida</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proposta">
+    <div class="container">
+      <p class="kicker reveal">Proposta</p>
+      <h2 class="reveal">Gestão documental com <em>clareza visual</em>.</h2>
+      <div class="cards-grid">
+        <article class="card reveal"><div class="card-number">01</div><h3>Método</h3><p>A identidade representa uma metodologia própria de organização, análise e gestão documental.</p></article>
+        <article class="card reveal"><div class="card-number">02</div><h3>Controle</h3><p>O sistema gráfico reforça processo, organização, leitura técnica e segurança operacional.</p></article>
+        <article class="card reveal"><div class="card-number">03</div><h3>Confiança</h3><p>A paleta e a estrutura visual comunicam estabilidade, tecnologia e presença institucional.</p></article>
+        <article class="card reveal"><div class="card-number">04</div><h3>Aplicação real</h3><p>A marca se expande para materiais digitais, papelaria, ambiente de obra e sinalização corporativa.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="direcao">
+    <div class="container direction-grid">
+      <button class="image-panel reveal" data-lightbox="assets/img/digital.jpg" data-title="Presença digital" data-desc="Identidade aplicada em dispositivos digitais e materiais de apoio institucional.">
+        <img src="assets/img/digital.jpg" alt="DocuBuild System aplicada em laptop, tablet, celular, caneca e prancheta">
+      </button>
+      <div class="reveal">
+        <p class="kicker">Direção Visual</p>
+        <h2>Precisão técnica com presença institucional.</h2>
+        <div class="visual-list">
+          <div class="visual-item"><span>Forma</span><p>Estrutura geométrica e monograma compacto comunicam organização, método e leitura objetiva.</p></div>
+          <div class="visual-item"><span>Cor</span><p>Azul profundo e ciano sustentam confiança, enquanto a terracota cria pontos de ação e atenção.</p></div>
+          <div class="visual-item"><span>Imagem</span><p>As aplicações aproximam a marca do escritório, da obra e dos fluxos reais de documentação.</p></div>
+          <div class="visual-item"><span>Ritmo</span><p>Seções amplas, cards editoriais e lightbox mantêm a apresentação premium e responsiva.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="sistema">
+    <div class="container">
+      <p class="kicker reveal">Sistema Visual</p>
+      <h2 class="reveal">Uma estrutura modular para <em>documentação, obra e gestão</em>.</h2>
+      <div class="system-grid">
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-card-content"><h3>Base DICE</h3><p>Layout editorial premium com azul profundo, respiro visual, cards responsivos e destaques em ciano e terracota.</p></div></article>
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-card-content"><h3>Ritmo técnico</h3><p>Hierarquia direta, composição limpa e grid modular sustentam uma leitura clara e institucional.</p></div></article>
+        <article class="system-card reveal"><div class="system-head"></div><div class="system-card-content"><h3>Aplicações consistentes</h3><p>Papelaria, dispositivos, obra, arquivos e sinalização mantêm a mesma linguagem visual em diferentes pontos de contato.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="aplicacoes">
+    <div class="container">
+      <div class="gallery-head reveal">
+        <div><p class="kicker">Aplicações</p><h2>Mockups e desdobramentos.</h2></div>
+        <p>As aplicações mostram a marca funcionando em materiais de rotina operacional, comunicação institucional, presença digital e sinalização de ambiente.</p>
+      </div>
+      <div class="gallery">
+        <article class="project-card featured reveal" data-lightbox="assets/img/papelaria.jpg" data-title="Papelaria institucional" data-desc="Sistema aplicado em pasta, cartão, envelope, crachá e materiais corporativos.">
+          <figure><img src="assets/img/papelaria.jpg" alt="DocuBuild System aplicada em papelaria institucional"><span class="expand">Ampliar</span></figure>
+          <div class="project-card-content"><span>Identidade visual</span><h3>Papelaria institucional</h3><p>Sistema aplicado em pasta, cartão, envelope, crachá e materiais corporativos.</p></div>
+        </article>
+        <article class="project-card reveal" data-lightbox="assets/img/obra.png" data-title="Ambiente de obra" data-desc="Aplicação em capacete, crachá, prancheta e materiais técnicos.">
+          <figure><img src="assets/img/obra.png" alt="DocuBuild System aplicada em capacete, credencial e prancheta em ambiente de obra"><span class="expand">Ampliar</span></figure>
+          <div class="project-card-content"><span>Operacional</span><h3>Ambiente de obra</h3><p>Aplicação em capacete, crachá, prancheta e materiais técnicos.</p></div>
+        </article>
+        <article class="project-card reveal" data-lightbox="assets/img/digital.jpg" data-title="Presença digital" data-desc="Identidade aplicada em telas, dispositivos e material de apoio institucional.">
+          <figure><img src="assets/img/digital.jpg" alt="DocuBuild System aplicada em dispositivos digitais"><span class="expand">Ampliar</span></figure>
+          <div class="project-card-content"><span>Digital</span><h3>Presença digital</h3><p>Identidade aplicada em telas, dispositivos e material de apoio institucional.</p></div>
+        </article>
+        <article class="project-card reveal" data-lightbox="assets/img/sinalizacao.jpg" data-title="Sinalização corporativa" data-desc="Marca aplicada em placa institucional e vidro de ambiente corporativo.">
+          <figure><img src="assets/img/sinalizacao.jpg" alt="DocuBuild System aplicada em placa e vidro de escritório"><span class="expand">Ampliar</span></figure>
+          <div class="project-card-content"><span>Ambiente</span><h3>Sinalização corporativa</h3><p>Marca aplicada em placa institucional e vidro de ambiente corporativo.</p></div>
+        </article>
+        <article class="project-card reveal" data-lightbox="assets/img/arquivos.jpg" data-title="Gestão documental" data-desc="Aplicação em caixas, pastas e organização visual de documentos técnicos.">
+          <figure><img src="assets/img/arquivos.jpg" alt="DocuBuild System aplicada em arquivos, caixas e pastas"><span class="expand">Ampliar</span></figure>
+          <div class="project-card-content"><span>Documentos</span><h3>Gestão documental</h3><p>Aplicação em caixas, pastas e organização visual de documentos técnicos.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">DICE</div>
+    <p>DocuBuild System · Branding estratégico · Diana Centurion</p>
+    <a class="btn btn-primary" href="#top">Voltar ao topo</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem ampliada">×</button>
+  <div class="lightbox-box">
+    <img class="lightbox-img" id="lightboxImg" alt="Imagem ampliada do projeto">
+    <div class="lightbox-caption">
+      <h3 id="lightboxTitle">Aplicação</h3>
+      <p id="lightboxDesc">Visualização ampliada.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+const navLinks = document.getElementById('navLinks');
+const menuBtn = document.getElementById('menuBtn');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>24);});
+menuBtn?.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxDesc = document.getElementById('lightboxDesc');
+const lightboxClose = document.getElementById('lightboxClose');
+function openLightbox(src,title,desc){
+  lightboxImg.src = src;
+  lightboxTitle.textContent = title || 'Aplicação';
+  lightboxDesc.textContent = desc || 'Visualização ampliada.';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  lightboxImg.src='';
+  document.body.style.overflow='';
+}
+document.querySelectorAll('[data-lightbox]').forEach(item=>{
+  item.addEventListener('click',()=>openLightbox(item.dataset.lightbox,item.dataset.title,item.dataset.desc));
+});
+lightboxClose.addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',event=>{if(event.target===lightbox) closeLightbox();});
+window.addEventListener('keydown',event=>{if(event.key==='Escape') closeLightbox();});
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
